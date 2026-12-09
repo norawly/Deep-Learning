@@ -59,3 +59,8 @@
 - Данные в репозиторий не кладу, только ссылки.
 
 Подробные источники: `resources/SOURCES.md`. Запуск обучения на Windows: `WINDOWS_START_PROMPT.md`.
+
+## Pipeline (Windows, autonomous)
+Everything lives in one folder (`C:\DLCS`): `data/`, `cache/`, `runs/`, `results/`, `.venv/`, `tools/ffmpeg/`.
+Start: `powershell -ExecutionPolicy Bypass -File pipeline\run_all.ps1` (resumable). Progress: `runs\pipeline.log`, `tensorboard --logdir runs`.
+Results: `results/SUMMARY.md`, `results/figures/`, `results/bundle.zip`. Weights/audio are never committed.

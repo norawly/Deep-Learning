@@ -1,11 +1,18 @@
-# data and big files
+# data, weights, caches never go to git
+.venv/
 data/
-*.wav
-*.flac
-*.mp3
+cache/
+runs/
+tools/ffmpeg/
 *.pt
 *.pth
 *.zip
-.ipynb_checkpoints/
+*.wav
+*.flac
+*.npz
 __pycache__/
-.venv/
+results/scores/
+results/bundle.zip
+results/_wt/
+*.tmp
+# anything >50 MB must not be added (checked in pipeline/report.py before push)
