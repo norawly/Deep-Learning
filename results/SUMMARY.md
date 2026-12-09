@@ -1,6 +1,6 @@
 # Results summary
 
-_Auto-generated 2026-12-10 01:36 by `pipeline/report.py`. Partial results are normal while the queue runs._
+_Auto-generated 2026-12-10 02:03 by `pipeline/report.py`. Partial results are normal while the queue runs._
 
 **Protocol.** Positive class = spoof. EER is threshold-free (main metric). F1 / precision / recall / FPR use the threshold chosen at the EER point on ASVspoof2019 LA **dev** only, then applied unchanged to every test. Input 16 kHz, 4 s (64 000 samples), centre crop at test, random crop in training. In-the-Wild and Codecfake are test-only. Mean ± std over seeds where n>1 (n shown). Nothing was tuned on test data.
 
@@ -8,6 +8,7 @@ _Auto-generated 2026-12-10 01:36 by `pipeline/report.py`. Partial results are no
 | model | seeds | params | dev EER | LA eval EER | In-the-Wild EER | CPU ms/4s clip | GPU ms/4s clip |
 |---|---|---|---|---|---|---|---|
 | aasist | 1 | 297,866 | 1.18 | 3.50 | 40.19 | 262.04 | 12.02 |
+| abl_A | 1 | 246,274 | 3.86 | 12.12 | 49.28 | 21.21 | 3.32 |
 | abl_AB | 1 | 405,428 | 0.16 | 6.99 | 56.52 | 26.85 | 5.62 |
 | abl_AC | 1 | 353,700 | 1.25 | 7.94 | 32.82 | 120.61 | 86.02 |
 | abl_BC | 1 | 258,388 | 0.19 | 6.73 | 71.54 | 111.07 | 81.82 |
@@ -21,6 +22,7 @@ _Auto-generated 2026-12-10 01:36 by `pipeline/report.py`. Partial results are no
 | model | la_eval | itw | codecfake_C1 | codecfake_C2 | codecfake_C3 |
 |---|---|---|---|---|---|
 | aasist | 3.50 | 40.19 | 32.33 | 50.87 | 57.33 |
+| abl_A | 12.12 | 49.28 | 73.27 | 52.80 | 19.33 |
 | abl_AB | 6.99 | 56.52 | 52.47 | 50.13 | 31.80 |
 | abl_AC | 7.94 | 32.82 | 39.83 | 50.87 | 50.30 |
 | abl_BC | 6.73 | 71.54 | 46.97 | 49.40 | 18.00 |
@@ -34,6 +36,7 @@ _Auto-generated 2026-12-10 01:36 by `pipeline/report.py`. Partial results are no
 | model | la_eval | itw |
 |---|---|---|
 | aasist | 1.00 | 0.45 |
+| abl_A | 0.99 | 0.36 |
 | abl_AB | 1.00 | 0.36 |
 | abl_AC | 1.00 | 0.64 |
 | abl_BC | 1.00 | 0.30 |
@@ -47,6 +50,7 @@ _Auto-generated 2026-12-10 01:36 by `pipeline/report.py`. Partial results are no
 | model | la_eval | itw |
 |---|---|---|
 | aasist | 0.95 | 0.59 |
+| abl_A | 0.84 | 0.43 |
 | abl_AB | 0.91 | 0.49 |
 | abl_AC | 0.91 | 0.59 |
 | abl_BC | 0.91 | 0.47 |
@@ -60,6 +64,7 @@ _Auto-generated 2026-12-10 01:36 by `pipeline/report.py`. Partial results are no
 | model | precision | recall | FPR |
 |---|---|---|---|
 | aasist | 0.45 | 0.83 | 0.59 |
+| abl_A | 0.38 | 0.50 | 0.49 |
 | abl_AB | 0.34 | 0.87 | 0.99 |
 | abl_AC | 0.44 | 0.88 | 0.66 |
 | abl_BC | 0.33 | 0.83 | 0.99 |
@@ -73,6 +78,7 @@ _Auto-generated 2026-12-10 01:36 by `pipeline/report.py`. Partial results are no
 | model | la_eval_sub | la_eval_sub_trim |
 |---|---|---|
 | aasist | 3.61 | 25.55 |
+| abl_A | 12.07 | 28.38 |
 | abl_AB | 7.10 | 24.25 |
 | abl_AC | 7.73 | 36.55 |
 | abl_BC | 6.59 | 23.93 |
@@ -87,6 +93,7 @@ A large rise after trimming means the model partly relies on silence duration (k
 | model | robust_clean | robust_snr20 | robust_snr10 | robust_snr5 | robust_mp3_64k | robust_opus_16k | robust_tel8k |
 |---|---|---|---|---|---|---|---|
 | aasist | 3.03 | 8.93 | 15.67 | 26.70 | 3.20 | 6.40 | 2.87 |
+| abl_A | 12.60 | 47.83 | 26.87 | 28.90 | 16.77 | 16.17 | 16.47 |
 | abl_AB | 7.03 | 55.97 | 70.63 | 75.30 | 10.00 | 10.90 | 11.00 |
 | abl_AC | 7.97 | 26.23 | 29.17 | 31.00 | 9.20 | 9.97 | 9.20 |
 | abl_BC | 6.87 | 20.50 | 34.40 | 37.77 | 13.13 | 11.00 | 12.00 |
@@ -107,7 +114,8 @@ A large rise after trimming means the model partly relies on silence duration (k
 | abl_AB_s0 | done | 26 min |  |
 | abl_AC_s0 | done | 48 min |  |
 | abl_BC_s0 | done | 43 min |  |
+| abl_A_s0 | done | 25 min |  |
 
 
 
-Project folder size: 29.4 GB (budget 100), runs/: 0.5 GB, free disk: 155 GB.
+Project folder size: 29.5 GB (budget 100), runs/: 0.6 GB, free disk: 155 GB.
