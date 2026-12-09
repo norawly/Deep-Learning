@@ -113,9 +113,9 @@ def main():
     f_ep = open(run / "epochs.csv", "a", newline=""); w_ep = csv.writer(f_ep)
     if new_file: w_ep.writerow(["epoch", "step", "train_loss", "dev_loss", "dev_eer", "dev_thr", "lr", "sec", "best"])
 
-    t_start = time.time()
+    t_start = time.time(); n_skipped = 0; start_gstep = gstep
     for ep in range(start_ep, a.epochs):
-        model.train(); tr_ds.set_epoch(ep)
+        torch.cuda.empty_cache(); model.train(); tr_ds.set_epoch(ep)
         bl = gzip.open(run / "batch_log" / f"ep_{ep+1:03d}.csv.gz", "wt", newline=""); bw = csv.writer(bl); bw.writerow(["step", "epoch", "path", "label", "loss"])
         snaps, snap_steps = [], []; names = None
         run_loss, run_acc, run_n, ep_loss, ep_n, t0 = 0.0, 0.0, 0, 0.0, 0, time.time()
@@ -137,7 +137,11 @@ def main():
                     tb.add_histogram(f"w/{n}", p.detach().float().cpu().numpy(), gstep)
                     if p.grad is not None and torch.isfinite(p.grad).all():
                         tb.add_histogram(f"g/{n}", p.grad.float().cpu().numpy(), gstep)
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
+            gn = torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
+            if not torch.isfinite(gn):
+                n_skipped += 1
+                if gstep - start_gstep >= 100 and n_skipped >= 0.9 * (gstep - start_gstep):
+                    raise RuntimeError(f"non-finite gradients in {n_skipped}/{gstep - start_gstep} steps: model is not training")
             scaler.step(opt); scaler.update(); sched.step()
             cel = ce.detach().cpu().numpy(); ids = idx.numpy()
             for j in range(len(ids)):
@@ -196,7 +200,7 @@ def main():
             if sal_tf: pz["sal_tf"] = torch.cat(sal_tf).numpy().astype(np.float16)
         except Exception as e:
             log(f"saliency failed: {e!r}")
-        model.zero_grad(set_to_none=True)
+        model.zero_grad(set_to_none=True); torch.cuda.empty_cache()
         np.savez_compressed(run / "probe" / f"ep_{ep+1:03d}.npz", **pz)
         # ---------------- bookkeeping
         tl = ep_loss / max(ep_n, 1)

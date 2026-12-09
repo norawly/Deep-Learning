@@ -106,7 +106,9 @@ class SincConv(nn.Module):
         band = (high - low)[:, 0]
         def sinc(f):
             a = 2 * math.pi * f * self.n
-            return torch.where(a == 0, torch.ones_like(a), torch.sin(a) / a)
+            z = a == 0
+            a_safe = torch.where(z, torch.ones_like(a), a)  # avoid 0/0 -> NaN gradients at the centre tap
+            return torch.where(z, torch.ones_like(a), torch.sin(a_safe) / a_safe)
         f = (2 * high * sinc(high) - 2 * low * sinc(low)) * self.win
         f = f / (2 * band[:, None] + 1e-8)
         return F.conv1d(x, f.view(self.out_ch, 1, self.k), padding=self.k // 2)
