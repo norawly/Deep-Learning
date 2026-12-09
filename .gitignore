@@ -1,0 +1,11 @@
+# data and big files
+data/
+*.wav
+*.flac
+*.mp3
+*.pt
+*.pth
+*.zip
+.ipynb_checkpoints/
+__pycache__/
+.venv/
