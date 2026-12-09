@@ -1,6 +1,6 @@
 # Results summary
 
-_Auto-generated 2026-12-09 22:36 by `pipeline/report.py`. Partial results are normal while the queue runs._
+_Auto-generated 2026-12-09 23:35 by `pipeline/report.py`. Partial results are normal while the queue runs._
 
 **Protocol.** Positive class = spoof. EER is threshold-free (main metric). F1 / precision / recall / FPR use the threshold chosen at the EER point on ASVspoof2019 LA **dev** only, then applied unchanged to every test. Input 16 kHz, 4 s (64 000 samples), centre crop at test, random crop in training. In-the-Wild and Codecfake are test-only. Mean ± std over seeds where n>1 (n shown). Nothing was tuned on test data.
 
@@ -10,6 +10,7 @@ _Auto-generated 2026-12-09 22:36 by `pipeline/report.py`. Partial results are no
 | aasist | 1 | 297,866 | 1.18 | 3.50 | 40.19 | 262.04 | 12.02 |
 | b0_gmm | 1 | 10,368 | 5.22 | 14.09 | 34.16 | 4.18 | 1.99 |
 | b0_lr | 1 | 81 | 5.82 | 19.69 | 55.13 | 1.57 | 1.49 |
+| tb_aug | 1 | 504,533 | 1.81 | 9.25 | 41.83 | 134.45 | 84.77 |
 | tb | 1 | 504,533 | 0.11 | 6.42 | 63.37 | 126.68 | 87.43 |
 
 
@@ -19,6 +20,7 @@ _Auto-generated 2026-12-09 22:36 by `pipeline/report.py`. Partial results are no
 | aasist | 3.50 | 40.19 | 32.33 | 50.87 | 57.33 |
 | b0_gmm | 14.09 | 34.16 | 62.87 | n/a | n/a |
 | b0_lr | 19.69 | 55.13 | 83.03 | n/a | n/a |
+| tb_aug | 9.25 | 41.83 | 45.90 | 48.00 | 49.57 |
 | tb | 6.42 | 63.37 | 51.03 | 51.37 | 27.67 |
 
 
@@ -28,6 +30,7 @@ _Auto-generated 2026-12-09 22:36 by `pipeline/report.py`. Partial results are no
 | aasist | 1.00 | 0.45 |
 | b0_gmm | 0.99 | 0.66 |
 | b0_lr | 0.98 | 0.31 |
+| tb_aug | 1.00 | 0.59 |
 | tb | 1.00 | 0.44 |
 
 
@@ -37,6 +40,7 @@ _Auto-generated 2026-12-09 22:36 by `pipeline/report.py`. Partial results are no
 | aasist | 0.95 | 0.59 |
 | b0_gmm | 0.90 | 0.55 |
 | b0_lr | 0.76 | 0.51 |
+| tb_aug | 0.92 | 0.53 |
 | tb | 0.90 | 0.43 |
 
 
@@ -46,6 +50,7 @@ _Auto-generated 2026-12-09 22:36 by `pipeline/report.py`. Partial results are no
 | aasist | 0.45 | 0.83 | 0.59 |
 | b0_gmm | 0.39 | 0.95 | 0.89 |
 | b0_lr | 0.37 | 0.83 | 0.85 |
+| tb_aug | 0.39 | 0.87 | 0.81 |
 | tb | 0.30 | 0.73 | 0.99 |
 
 
@@ -55,6 +60,7 @@ _Auto-generated 2026-12-09 22:36 by `pipeline/report.py`. Partial results are no
 | aasist | 3.61 | 25.55 |
 | b0_gmm | 14.76 | 22.50 |
 | b0_lr | 19.81 | 29.43 |
+| tb_aug | 9.10 | 34.17 |
 | tb | 6.47 | 24.72 |
 
 A large rise after trimming means the model partly relies on silence duration (known ASVspoof2019 shortcut).
@@ -65,6 +71,7 @@ A large rise after trimming means the model partly relies on silence duration (k
 | aasist | 3.03 | 8.93 | 15.67 | 26.70 | 3.20 | 6.40 | 2.87 |
 | b0_gmm | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 | b0_lr | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| tb_aug | 9.37 | 11.80 | 13.90 | 14.17 | 9.53 | 9.60 | 8.87 |
 | tb | 6.87 | 50.63 | 52.07 | 58.30 | 16.73 | 11.13 | 11.70 |
 
 
@@ -75,7 +82,8 @@ A large rise after trimming means the model partly relies on silence duration (k
 | b0_gmm | done | 12 min |  |
 | aasist_s0 | done | 221 min |  |
 | tb_s0 | done | 58 min |  |
+| tb_aug_s0 | done | 47 min |  |
 
 
 
-Project folder size: 29.0 GB (budget 100), runs/: 0.3 GB, free disk: 156 GB.
+Project folder size: 29.2 GB (budget 100), runs/: 0.4 GB, free disk: 156 GB.
