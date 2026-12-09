@@ -1,6 +1,6 @@
 """Rebuild results/SUMMARY.md, figures, bundle.zip and (best effort) push to branch `results`.
 Safe to run any time on partial results.  python -m pipeline.report [--final] [--no_push]"""
-import glob, re, shutil, subprocess, sys, zipfile, time
+import glob, os, re, shutil, subprocess, sys, zipfile, time
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -166,12 +166,16 @@ def bundle():
 def push():
     wt = RESULTS / "_wt"
     try:
-        def g(*a, cwd=ROOT): return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True)
+        ident = ["-c", "user.name=norawly", "-c", "user.email=norawly@users.noreply.github.com"]
+        def g(*a, cwd=ROOT): return subprocess.run(["git", *ident, *a], cwd=cwd, capture_output=True, text=True, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
         if not wt.exists():
             if g("fetch", "origin", "results").returncode == 0:
                 g("worktree", "add", "-f", str(wt), "origin/results"); g("checkout", "-B", "results", cwd=wt)
             else:
                 g("worktree", "add", "-f", "-B", "results", str(wt), "HEAD"); g("rm", "-rf", ".", cwd=wt)
+        # the results branch holds only results/: drop code files inherited from the first commit
+        for item in [p.name for p in wt.iterdir() if p.name not in (".git", "results")]:
+            g("rm", "-rf", "-q", "--ignore-unmatch", item, cwd=wt); shutil.rmtree(wt / item, ignore_errors=True) if (wt / item).is_dir() else None
         keep = [RESULTS / "SUMMARY.md", RESULTS / "all_metrics.csv", RESULTS / "probe_set.csv"]
         dst = wt / "results"; dst.mkdir(exist_ok=True)
         for p in keep:
