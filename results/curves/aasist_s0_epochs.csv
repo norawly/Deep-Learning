@@ -1,0 +1,2 @@
+epoch,step,train_loss,dev_loss,dev_eer,dev_thr,lr,sec,best
+1,1057,0.51838,0.13352,0.06282,0.2869,9.619e-05,1474,1

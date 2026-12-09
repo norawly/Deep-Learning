@@ -1,3 +1,0 @@
-Power settings before changes (scheme Ultimate Performance (ExitLag)):
-Sleep AC=0 (never), DC=600s; Hibernate AC=0, DC=0. No changes were made.
-Restore (if ever changed): powercfg /change standby-timeout-ac 0 ; powercfg /change hibernate-timeout-ac 0
