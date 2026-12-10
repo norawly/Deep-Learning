@@ -1,6 +1,6 @@
 # Results summary
 
-_Auto-generated 2026-12-10 05:09 by `pipeline/report.py`. Partial results are normal while the queue runs._
+_Auto-generated 2026-12-10 05:37 by `pipeline/report.py`. Partial results are normal while the queue runs._
 
 **Protocol.** Positive class = spoof. EER is threshold-free (main metric). F1 / precision / recall / FPR use the threshold chosen at the EER point on ASVspoof2019 LA **dev** only, then applied unchanged to every test. Input 16 kHz, 4 s (64 000 samples), centre crop at test, random crop in training. In-the-Wild and Codecfake are test-only. Mean ± std over seeds where n>1 (n shown). Nothing was tuned on test data.
 
@@ -14,8 +14,8 @@ _Auto-generated 2026-12-10 05:09 by `pipeline/report.py`. Partial results are no
 | abl_B | 1 | 150,962 | 0.12 | 7.51 | 63.30 | 5.79 | 2.17 |
 | abl_BC | 1 | 258,388 | 0.19 | 6.73 | 71.54 | 111.07 | 81.82 |
 | abl_C | 1 | 99,234 | 4.16 | 10.07 | 30.85 | 107.96 | 79.12 |
-| b0_gmm | 1 | 10,368 | 5.22 | 14.09 | 34.16 | 4.18 | 1.99 |
-| b0_lr | 1 | 81 | 5.82 | 19.69 | 55.13 | 1.57 | 1.49 |
+| b0_gmm | 1 | 10,368 | 5.22 | 14.09 | 34.16 | 4.81 | 2.00 |
+| b0_lr | 1 | 81 | 5.82 | 19.69 | 55.13 | 1.58 | 1.39 |
 | tb_aug | 1 | 504,533 | 1.81 | 9.25 | 41.83 | 134.45 | 84.77 |
 | tb | 3 | 504,533 | 0.15 ± 0.05 (n=3) | 7.16 ± 0.56 (n=3) | 59.46 ± 7.95 (n=3) | 131.79 ± 3.62 (n=3) | 86.45 ± 1.13 (n=3) |
 
@@ -30,8 +30,8 @@ _Auto-generated 2026-12-10 05:09 by `pipeline/report.py`. Partial results are no
 | abl_B | 7.51 | 63.30 | 47.27 | 48.73 | 16.07 |
 | abl_BC | 6.73 | 71.54 | 46.97 | 49.40 | 18.00 |
 | abl_C | 10.07 | 30.85 | 42.63 | 51.17 | 53.13 |
-| b0_gmm | 14.09 | 34.16 | 62.87 | n/a | n/a |
-| b0_lr | 19.69 | 55.13 | 83.03 | n/a | n/a |
+| b0_gmm | 14.09 | 34.16 | 62.87 | 49.13 | 49.90 |
+| b0_lr | 19.69 | 55.13 | 83.03 | 50.87 | 28.43 |
 | tb_aug | 9.25 | 41.83 | 45.90 | 48.00 | 49.57 |
 | tb | 7.16 ± 0.56 (n=3) | 59.46 ± 7.95 (n=3) | 54.81 ± 6.48 (n=3) | 50.02 ± 1.46 (n=3) | 29.43 ± 1.86 (n=3) |
 
@@ -111,8 +111,8 @@ A large rise after trimming means the model partly relies on silence duration (k
 | abl_B | 7.37 | 29.97 | 57.20 | 45.80 | 12.67 | 13.37 | 12.67 |
 | abl_BC | 6.87 | 20.50 | 34.40 | 37.77 | 13.13 | 11.00 | 12.00 |
 | abl_C | 10.97 | 52.17 | 53.23 | 51.60 | 11.77 | 13.63 | 14.07 |
-| b0_gmm | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
-| b0_lr | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| b0_gmm | 11.83 | 71.20 | 38.57 | 30.50 | 15.43 | 15.83 | 15.83 |
+| b0_lr | 19.00 | 27.83 | 36.23 | 37.47 | 26.97 | 20.63 | 33.77 |
 | tb_aug | 9.37 | 11.80 | 13.90 | 14.17 | 9.53 | 9.60 | 8.87 |
 | tb | 7.46 ± 0.45 (n=3) | 44.24 ± 5.78 (n=3) | 62.90 ± 7.81 (n=3) | 63.83 ± 4.31 (n=3) | 17.78 ± 2.58 (n=3) | 13.20 ± 1.59 (n=3) | 14.16 ± 1.91 (n=3) |
 
@@ -133,6 +133,7 @@ A large rise after trimming means the model partly relies on silence duration (k
 | abl_C_s0 | done | 40 min |  |
 | tb_s1 | done | 49 min |  |
 | tb_s2 | done | 71 min |  |
+| eval_all | done | 28 min |  |
 
 
 
