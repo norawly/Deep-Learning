@@ -65,7 +65,7 @@ def prepare():
     spk = sorted(df.speaker.unique())
     val_spk = set(random.Random(0).sample(spk, max(2, len(spk) // 10)))
     val = df[df.speaker.isin(val_spk)]
-    val = val.groupby("label", group_keys=False).apply(lambda g: g.sample(min(len(g), 2500), random_state=0))
+    val = pd.concat([g.sample(min(len(g), 2500), random_state=0) for _, g in val.groupby("label")])
     train = [df[~df.speaker.isin(val_spk)]]
     for l in LANGS:
         for s in ("train", "dev"):
@@ -77,6 +77,7 @@ def prepare():
                 val = pd.concat([val, f.sample(min(len(f), 600), random_state=0)])
     la = load_manifest("la_train")[["path", "label", "attack", "speaker"]].assign(source="la19")
     train = pd.concat(train + [la], ignore_index=True)
+    assert val.label.notna().all() and set(val.label) == {0, 1} and (val.source == "asv5").any(), "bad validation set"
     MANIFESTS.mkdir(parents=True, exist_ok=True)
     val.to_csv(va, index=False)
     train.to_csv(tr, index=False)
@@ -87,7 +88,7 @@ def prepare():
 class Aug(TrainAug):
     """TrainAug plus random loudness (the author's own recordings are very quiet)."""
     def __call__(self, x, rng):
-        x = super().__call__(x, rng)
+        x = np.clip(np.nan_to_num(super().__call__(x, rng), posinf=0, neginf=0), -10, 10)
         peak = np.abs(x).max() + 1e-9
         return (x * (10 ** (rng.uniform(-30, 0) / 20) / peak)).astype(np.float32)
 
@@ -95,7 +96,7 @@ class Aug(TrainAug):
 def random_config(rng, board):
     model = rng.choice(["aasist", "tribranch"])
     cfg = dict(model=str(model),
-               lr=float(10 ** rng.uniform(-4.3, -3.3 if model == "aasist" else -2.8)),
+               lr=float(10 ** rng.uniform(*((-4.4, -3.8) if model == "aasist" else (-3.6, -2.9)))),  # aasist 4e-5..1.6e-4
                p_raw=float(rng.uniform(0.3, 0.9)), p_codec=float(rng.uniform(0.2, 0.6)),
                mix_asv5=float(rng.uniform(0.4, 0.7)), mix_fleurs=float(rng.uniform(0.1, 0.3)),
                hard_boost=float(rng.uniform(1.0, 4.0)), seed=int(rng.integers(1_000_000)), init="scratch")
@@ -155,6 +156,8 @@ def run_trial(name, cfg, train, val, device, epochs, per_epoch):
             scaler.unscale_(opt)
             if not torch.isfinite(torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)):
                 bad_steps += 1
+                if bad_steps in (1, 25, 50):
+                    log(f"[{name}] non-finite gradient #{bad_steps} at step {step}, loss {each.mean().item():.3f}, scale {scaler.get_scale():.0f}")
                 if bad_steps > 100:
                     raise RuntimeError("non-finite gradients")
             scaler.step(opt); scaler.update()
@@ -206,7 +209,7 @@ def main():
     train, val = load_manifest("v2_train"), load_manifest("v2_val")
     device = torch.device("cuda")
     if a.smoke:
-        train = train.groupby(["source", "label"], group_keys=False).apply(lambda g: g.sample(min(len(g), 100), random_state=0)).reset_index(drop=True)
+        train = pd.concat([g.sample(min(len(g), 100), random_state=0) for _, g in train.groupby(["source", "label"])]).reset_index(drop=True)
         val = val.sample(200, random_state=0)
         for m in ("aasist", "tribranch"):
             cfg = random_config(np.random.default_rng(0), [])
