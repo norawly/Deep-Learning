@@ -68,8 +68,8 @@ def _ff(args, data):
     return subprocess.run([str(FFMPEG)] + args, input=data, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True).stdout
 
 
-def codec(x, kind):
-    """kind: mp3_64k, mp3_128k, opus_16k, ... ; encode+decode through ffmpeg, return same-length float32."""
+def codec_ffmpeg(x, kind):
+    """(fallback, slow on Windows: ~150 ms per process spawn) kind: mp3_64k, mp3_128k, opus_16k, ... ; encode+decode through ffmpeg, return same-length float32."""
     pcm = (np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes()
     name, br = kind.split("_")
     base = ["-loglevel", "error", "-f", "s16le", "-ar", "16000", "-ac", "1", "-i", "pipe:0"]
@@ -81,6 +81,38 @@ def codec(x, kind):
         dec = _ff(["-loglevel", "error", "-f", "ogg", "-i", "pipe:0", "-f", "s16le", "-ar", "16000", "-ac", "1", "pipe:1"], enc)
     y = np.frombuffer(dec, dtype=np.int16).astype(np.float32) / 32767
     return fit_len(y, "center") if len(y) != len(x) else y
+
+
+def codec_av(x, kind):
+    """In-process MP3 / Opus encode+decode with PyAV (libmp3lame / libopus); ~50 ms, no process spawn."""
+    import io, av
+    name, br = kind.split("_"); bitrate = int(br[:-1]) * 1000
+    cname, fmt = ("libmp3lame", "mp3") if name == "mp3" else ("libopus", "ogg")
+    pcm = (np.clip(x, -1, 1) * 32767).astype(np.int16)
+    buf = io.BytesIO()
+    out = av.open(buf, "w", format=fmt)
+    st = out.add_stream(cname, rate=16000, layout="mono"); st.bit_rate = bitrate
+    ctx = st.codec_context
+    rs = av.AudioResampler(format=ctx.format.name, layout="mono", rate=16000, frame_size=ctx.frame_size or 0)
+    fr = av.AudioFrame.from_ndarray(pcm[None, :], format="s16", layout="mono"); fr.sample_rate = 16000
+    for f in rs.resample(fr) + rs.resample(None):
+        for p in st.encode(f): out.mux(p)
+    for p in st.encode(None): out.mux(p)
+    out.close(); buf.seek(0)
+    inp = av.open(buf); rs2 = av.AudioResampler(format="s16", layout="mono", rate=16000); ys = []
+    for f in inp.decode(audio=0):
+        for g in rs2.resample(f): ys.append(g.to_ndarray().reshape(-1))
+    for g in rs2.resample(None): ys.append(g.to_ndarray().reshape(-1))
+    inp.close()
+    y = np.concatenate(ys).astype(np.float32) / 32767
+    return fit_len(y, "center") if len(y) != len(x) else y
+
+
+def codec(x, kind):
+    try:
+        return codec_av(x, kind)
+    except Exception:
+        return codec_ffmpeg(x, kind)
 
 
 def _rand_fir(rng, taps=101, depth_db=15.0):
