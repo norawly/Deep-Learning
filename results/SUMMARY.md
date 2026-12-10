@@ -1,6 +1,6 @@
 # Results summary
 
-_Auto-generated 2026-12-10 05:37 by `pipeline/report.py`. Partial results are normal while the queue runs._
+_Auto-generated 2026-12-10 05:38 by `pipeline/report.py`. Partial results are normal while the queue runs._
 
 **Protocol.** Positive class = spoof. EER is threshold-free (main metric). F1 / precision / recall / FPR use the threshold chosen at the EER point on ASVspoof2019 LA **dev** only, then applied unchanged to every test. Input 16 kHz, 4 s (64 000 samples), centre crop at test, random crop in training. In-the-Wild and Codecfake are test-only. Mean ± std over seeds where n>1 (n shown). Nothing was tuned on test data.
 
