@@ -1,0 +1,15 @@
+# Versions used for the reported results (Windows 11, Python 3.11, CUDA 12.8 build of PyTorch)
+torch==2.11.0
+torchaudio==2.11.0
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.2
+scikit-learn==1.9.1
+librosa==0.11.0
+soundfile==0.14.0
+av==18.1.1
+matplotlib==3.11.2
+tensorboard==2.22.0
+PyYAML==6.0.4
+requests==2.34.2
+tqdm==4.70.1
