@@ -1,6 +1,6 @@
 # Results summary
 
-_Auto-generated 2026-12-10 03:57 by `pipeline/report.py`. Partial results are normal while the queue runs._
+_Auto-generated 2026-12-10 05:09 by `pipeline/report.py`. Partial results are normal while the queue runs._
 
 **Protocol.** Positive class = spoof. EER is threshold-free (main metric). F1 / precision / recall / FPR use the threshold chosen at the EER point on ASVspoof2019 LA **dev** only, then applied unchanged to every test. Input 16 kHz, 4 s (64 000 samples), centre crop at test, random crop in training. In-the-Wild and Codecfake are test-only. Mean ± std over seeds where n>1 (n shown). Nothing was tuned on test data.
 
@@ -17,7 +17,7 @@ _Auto-generated 2026-12-10 03:57 by `pipeline/report.py`. Partial results are no
 | b0_gmm | 1 | 10,368 | 5.22 | 14.09 | 34.16 | 4.18 | 1.99 |
 | b0_lr | 1 | 81 | 5.82 | 19.69 | 55.13 | 1.57 | 1.49 |
 | tb_aug | 1 | 504,533 | 1.81 | 9.25 | 41.83 | 134.45 | 84.77 |
-| tb | 2 | 504,533 | 0.17 ± 0.06 (n=2) | 6.86 ± 0.44 (n=2) | 55.87 ± 7.50 (n=2) | 130.60 ± 3.93 (n=2) | 86.15 ± 1.28 (n=2) |
+| tb | 3 | 504,533 | 0.15 ± 0.05 (n=3) | 7.16 ± 0.56 (n=3) | 59.46 ± 7.95 (n=3) | 131.79 ± 3.62 (n=3) | 86.45 ± 1.13 (n=3) |
 
 
 ## 2. EER (%) on all test sets
@@ -33,7 +33,7 @@ _Auto-generated 2026-12-10 03:57 by `pipeline/report.py`. Partial results are no
 | b0_gmm | 14.09 | 34.16 | 62.87 | n/a | n/a |
 | b0_lr | 19.69 | 55.13 | 83.03 | n/a | n/a |
 | tb_aug | 9.25 | 41.83 | 45.90 | 48.00 | 49.57 |
-| tb | 6.86 ± 0.44 (n=2) | 55.87 ± 7.50 (n=2) | 50.25 ± 0.78 (n=2) | 51.03 ± 0.33 (n=2) | 29.83 ± 2.17 (n=2) |
+| tb | 7.16 ± 0.56 (n=3) | 59.46 ± 7.95 (n=3) | 54.81 ± 6.48 (n=3) | 50.02 ± 1.46 (n=3) | 29.43 ± 1.86 (n=3) |
 
 
 ## 3. PR-AUC
@@ -49,7 +49,7 @@ _Auto-generated 2026-12-10 03:57 by `pipeline/report.py`. Partial results are no
 | b0_gmm | 0.99 | 0.66 |
 | b0_lr | 0.98 | 0.31 |
 | tb_aug | 1.00 | 0.59 |
-| tb | 1.00 ± 0.00 (n=2) | 0.50 ± 0.06 (n=2) |
+| tb | 1.00 ± 0.00 (n=3) | 0.44 ± 0.10 (n=3) |
 
 
 ## 4. F1 at dev threshold
@@ -65,7 +65,7 @@ _Auto-generated 2026-12-10 03:57 by `pipeline/report.py`. Partial results are no
 | b0_gmm | 0.90 | 0.55 |
 | b0_lr | 0.76 | 0.51 |
 | tb_aug | 0.92 | 0.53 |
-| tb | 0.91 ± 0.01 (n=2) | 0.46 ± 0.03 (n=2) |
+| tb | 0.91 ± 0.01 (n=3) | 0.47 ± 0.03 (n=3) |
 
 
 ## 5. Precision / recall / FPR at dev threshold (In-the-Wild)
@@ -81,7 +81,7 @@ _Auto-generated 2026-12-10 03:57 by `pipeline/report.py`. Partial results are no
 | b0_gmm | 0.39 | 0.95 | 0.89 |
 | b0_lr | 0.37 | 0.83 | 0.85 |
 | tb_aug | 0.39 | 0.87 | 0.81 |
-| tb | 0.32 ± 0.02 (n=2) | 0.80 ± 0.07 (n=2) | 0.99 ± 0.00 (n=2) |
+| tb | 0.33 ± 0.02 (n=3) | 0.82 ± 0.07 (n=3) | 0.99 ± 0.00 (n=3) |
 
 
 ## 6. Silence-shortcut diagnostic (LA eval subset 10k: normal vs leading/trailing silence trimmed, EER %)
@@ -97,7 +97,7 @@ _Auto-generated 2026-12-10 03:57 by `pipeline/report.py`. Partial results are no
 | b0_gmm | 14.76 | 22.50 |
 | b0_lr | 19.81 | 29.43 |
 | tb_aug | 9.10 | 34.17 |
-| tb | 6.86 ± 0.39 (n=2) | 26.14 ± 1.42 (n=2) |
+| tb | 7.10 ± 0.47 (n=3) | 25.90 ± 1.21 (n=3) |
 
 A large rise after trimming means the model partly relies on silence duration (known ASVspoof2019 shortcut).
 
@@ -114,7 +114,7 @@ A large rise after trimming means the model partly relies on silence duration (k
 | b0_gmm | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 | b0_lr | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 | tb_aug | 9.37 | 11.80 | 13.90 | 14.17 | 9.53 | 9.60 | 8.87 |
-| tb | 7.20 ± 0.33 (n=2) | 43.63 ± 7.00 (n=2) | 59.27 ± 7.20 (n=2) | 63.55 ± 5.25 (n=2) | 19.03 ± 2.30 (n=2) | 13.07 ± 1.93 (n=2) | 14.03 ± 2.33 (n=2) |
+| tb | 7.46 ± 0.45 (n=3) | 44.24 ± 5.78 (n=3) | 62.90 ± 7.81 (n=3) | 63.83 ± 4.31 (n=3) | 17.78 ± 2.58 (n=3) | 13.20 ± 1.59 (n=3) | 14.16 ± 1.91 (n=3) |
 
 
 ## 8. Run status and cost
@@ -132,7 +132,8 @@ A large rise after trimming means the model partly relies on silence duration (k
 | abl_B_s0 | done | 21 min |  |
 | abl_C_s0 | done | 40 min |  |
 | tb_s1 | done | 49 min |  |
+| tb_s2 | done | 71 min |  |
 
 
 
-Project folder size: 29.6 GB (budget 100), runs/: 0.7 GB, free disk: 155 GB.
+Project folder size: 29.7 GB (budget 100), runs/: 0.8 GB, free disk: 155 GB.
